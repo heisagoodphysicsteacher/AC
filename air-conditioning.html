@@ -28,40 +28,12 @@
         </nav>
 
         <div id="view-lab" class="grid grid-cols-1 lg:grid-cols-4 gap-6">
-            <div class="lg:col-span-1 space-y-4">
-                <button id="powerBtn" onclick="togglePower()" class="w-full py-4 rounded-2xl font-black text-xl shadow-lg border-b-4 bg-green-600 border-green-800 transition-all">
-                    AC POWER: ON
-                </button>
-
-                <div class="bg-gray-800 p-5 rounded-2xl border border-gray-700 space-y-5">
-                    <div>
-                        <label class="block text-xs font-bold text-orange-400 uppercase mb-2">Heat Gain (Qin)</label>
-                        <input type="range" id="gainRange" min="500" max="3000" value="1000" class="w-full h-2 bg-gray-700 rounded-lg cursor-pointer accent-orange-500">
-                        <div class="text-right font-mono text-orange-400 font-bold" id="gainVal">1000 W</div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-blue-400 uppercase mb-2">Cooling Capacity (Qc)</label>
-                        <input type="range" id="capRange" min="500" max="3000" value="1200" class="w-full h-2 bg-gray-700 rounded-lg cursor-pointer accent-blue-500">
-                        <div class="text-right font-mono text-blue-400 font-bold" id="capVal">1200 W</div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-green-400 uppercase mb-2">Efficiency (COP)</label>
-                        <input type="range" id="copRange" min="2.0" max="4.0" step="0.1" value="3.0" class="w-full h-2 bg-gray-700 rounded-lg cursor-pointer accent-green-500">
-                        <div class="text-right font-mono text-green-400 font-bold" id="copVal">3.0</div>
-                    </div>
-                </div>
-
-                <div id="noticeBox" class="p-4 rounded-2xl border-2 transition-all duration-500">
-                    <h4 class="font-black text-xs uppercase mb-1">Thermodynamic Notice</h4>
-                    <p id="noticeText" class="text-sm font-bold leading-tight">Analyzing heat flow...</p>
-                </div>
-            </div>
 
             <div class="lg:col-span-3 space-y-4">
                 <div class="relative h-[400px] rounded-3xl overflow-hidden flex border-4 border-gray-800 shadow-2xl bg-white">
                     <div id="room" class="w-3/5 bg-blue-50 flex flex-col items-center justify-center relative transition-colors duration-1000">
                         <div class="absolute top-4 left-6 font-black text-gray-300 text-xl opacity-40">INDOOR</div>
-                        <div id="tempDisplay" class="text-[100px] font-black text-gray-800 leading-none tabular-nums">25.0°C</div>
+                        <div id="tempDisplay" class="text-6xl lg:text-[100px] font-black text-gray-800 leading-none tabular-nums">25.0°C</div>
                     </div>
                     
                     <div class="w-6 bg-gray-400 relative z-10 shadow-xl">
@@ -70,8 +42,11 @@
                         </div>
                     </div>
 
-                    <div class="w-2/5 bg-gradient-to-br from-orange-100 to-orange-200 flex items-center justify-center">
-                        <div class="font-black text-orange-600 text-xl opacity-20 uppercase rotate-90 tracking-widest">Outdoor</div>
+                    <div class="w-2/5 bg-gradient-to-br from-orange-200 to-orange-300 flex items-center justify-center">
+                        <div class="font-black text-orange-700 opacity-50 uppercase rotate-90 tracking-widest text-center leading-none">
+                            <span class="text-sm block mb-1">OUTDOOR</span>
+                            <span class="text-5xl">40°C</span>
+                        </div>
                     </div>
                 </div>
 
@@ -94,6 +69,36 @@
                     </div>
                 </div>
             </div>
+
+            <div class="lg:col-span-1 space-y-4">
+                <button id="powerBtn" onclick="togglePower()" class="w-full py-4 rounded-2xl font-black text-xl shadow-lg border-b-4 bg-green-600 border-green-800 transition-all">
+                    AC POWER: ON
+                </button>
+
+                <div class="bg-gray-800 p-5 rounded-2xl border border-gray-700 space-y-5">
+                    <div>
+                        <label class="block text-xs font-bold text-orange-400 uppercase mb-2">Heat Gain (Qin)</label>
+                        <input type="range" id="gainRange" min="0" max="3000" value="1000" class="w-full h-2 bg-gray-700 rounded-lg cursor-pointer accent-orange-500">
+                        <div class="text-right font-mono text-orange-400 font-bold" id="gainVal">1000 W</div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-blue-400 uppercase mb-2">Cooling Capacity (Qc)</label>
+                        <input type="range" id="capRange" min="500" max="3000" value="1200" class="w-full h-2 bg-gray-700 rounded-lg cursor-pointer accent-blue-500">
+                        <div class="text-right font-mono text-blue-400 font-bold" id="capVal">1200 W</div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-green-400 uppercase mb-2">Efficiency (COP)</label>
+                        <input type="range" id="copRange" min="2.0" max="4.0" step="0.1" value="3.0" class="w-full h-2 bg-gray-700 rounded-lg cursor-pointer accent-green-500">
+                        <div class="text-right font-mono text-green-400 font-bold" id="copVal">3.0</div>
+                    </div>
+                </div>
+
+                <div id="noticeBox" class="p-4 rounded-2xl border-2 transition-all duration-500">
+                    <h4 class="font-black text-xs uppercase mb-1">Thermodynamic Notice</h4>
+                    <p id="noticeText" class="text-sm font-bold leading-tight">Analyzing heat flow...</p>
+                </div>
+            </div>
+
         </div>
 
         <div id="view-tech" class="hidden animate-in fade-in duration-500">
@@ -101,21 +106,41 @@
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div class="space-y-4">
                         <h2 class="text-2xl font-black text-blue-400 border-b border-gray-600 pb-2 uppercase italic">Cycle Mechanics</h2>
+                        
                         <div class="p-4 bg-blue-900/30 rounded-xl border border-blue-500/30">
                             <h4 class="font-bold text-blue-300">1. Evaporator Coil (Indoor)</h4>
-                            <p class="text-[11px] mt-2 leading-relaxed text-blue-100/80">Refrigerant absorbs heat (Q_c). Bonds break: Potential Energy (PE) increases. Molecules move faster: Kinetic Energy (KE) increases slightly as it vaporizes.</p>
+                            <p class="text-[11px] mt-2 leading-relaxed text-blue-100/80">
+                                <strong class="text-blue-200">Process:</strong> Cold liquid absorbs room heat (Qc).<br>
+                                <strong class="text-blue-200">Molecular Change:</strong> Liquid → Vapor. <strong>PE increases sharply</strong> (bonds break). KE increases slightly.<br>
+                                <strong class="text-blue-200">Result:</strong> <strong>Cooling effect.</strong> Refrigerant leaves as a cool, low-pressure gas.
+                            </p>
                         </div>
+
                         <div class="p-4 bg-red-900/30 rounded-xl border border-red-500/30">
                             <h4 class="font-bold text-red-300">2. Compressor</h4>
-                            <p class="text-[11px] mt-2 leading-relaxed text-red-100/80">Electrical Work (W) is added. Pressure and temperature spike: KE increases significantly. High-density gas reduces PE slightly.</p>
+                            <p class="text-[11px] mt-2 leading-relaxed text-red-100/80">
+                                <strong class="text-red-200">Process:</strong> Work (W) is added, squeezing the gas.<br>
+                                <strong class="text-red-200">Molecular Change:</strong> <strong>KE increases sharply</strong> (temperature spikes). PE decreases slightly (molecules forced closer).<br>
+                                <strong class="text-red-200">Result:</strong> Gas becomes a <strong>hot, high-pressure vapor.</strong>
+                            </p>
                         </div>
+
                         <div class="p-4 bg-orange-900/30 rounded-xl border border-orange-500/30">
                             <h4 class="font-bold text-orange-300">3. Condensing Coil (Outdoor)</h4>
-                            <p class="text-[11px] mt-2 leading-relaxed text-orange-100/80">Releases heat (Q_h) to surroundings. Gas turns to liquid: PE decreases (bonding). Temperature drops: KE decreases.</p>
+                            <p class="text-[11px] mt-2 leading-relaxed text-orange-100/80">
+                                <strong class="text-orange-200">Process:</strong> Hot vapor releases heat (Qh) outside.<br>
+                                <strong class="text-orange-200">Molecular Change:</strong> Vapor → Liquid. <strong>PE decreases sharply</strong> (bonds form). KE decreases.<br>
+                                <strong class="text-orange-200">Result:</strong> <strong>Heat dump.</strong> Refrigerant leaves as a warm, high-pressure liquid.
+                            </p>
                         </div>
+
                         <div class="p-4 bg-green-900/30 rounded-xl border border-green-500/30">
                             <h4 class="font-bold text-green-300">4. Expansion Valve</h4>
-                            <p class="text-[11px] mt-2 leading-relaxed text-green-100/80">Pressure drops instantly. Flash evaporation causes a dramatic KE drop (cooling effect). PE increases as some molecules become gas.</p>
+                            <p class="text-[11px] mt-2 leading-relaxed text-green-100/80">
+                                <strong class="text-green-200">Process:</strong> Sudden pressure drop.<br>
+                                <strong class="text-green-200">Molecular Change:</strong> PE increases for flashed vapor. KE drops sharply (cooling effect of evaporation).<br>
+                                <strong class="text-green-200">Result:</strong> Output is a <strong>cold, low-pressure liquid-vapor mix</strong>, ready to restart.
+                            </p>
                         </div>
                     </div>
 
